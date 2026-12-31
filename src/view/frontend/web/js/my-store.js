@@ -46,8 +46,8 @@
         const myStore = getMyStore();
 
         document.querySelectorAll('[data-my-retail-store]').forEach(function (element) {
-            const link = element.querySelector('[data-my-retail-store-link]');
-            const search = element.querySelector('[data-my-retail-store-search]');
+            const link = element.querySelector('[data-my-retail-store-link]'),
+                search = element.querySelector('[data-my-retail-store-search]');
 
             element.querySelector('[data-my-retail-store-selected]').hidden = myStore === null;
 
