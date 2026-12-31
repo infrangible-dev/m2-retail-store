@@ -5,7 +5,8 @@
 ### Added
 
 - Customers can choose their store, with a button on store pages and in search results. The chosen store is shown in the
-  header. Disabled by default; the templates of existing shops need the new variable `select_button`.
+  header. Disabled by default; the templates of existing shops need the new variable
+  `{{var select_button|raw}}`, see README.
 
 ## 2.0.1
 

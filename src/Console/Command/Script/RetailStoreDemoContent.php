@@ -217,7 +217,7 @@ class RetailStoreDemoContent extends Script
                     '{{if has_opening_hours_special}}' .
                     $line('opening-hours', 'Special Opening Hours', '{{var opening_hours_special}}') .
                     '{{/if}}' . "\n" .
-                    '<div>{{var select_button}}</div>' . "\n" .
+                    '<div>{{var select_button|raw}}</div>' . "\n" .
                     '{{widget type="Infrangible\GoogleMaps\Block\Widget\GoogleMaps\SimpleMarker" ' .
                     'map_id="retail_store_id" height="500" lat="#var latitude#" lng="#var longitude#" ' .
                     'title="#var name#" zoom="13" scale_control="0" ' . self::MAP_SETTINGS . '}}'
