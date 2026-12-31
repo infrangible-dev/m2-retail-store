@@ -26,6 +26,7 @@ page shows the CMS block of the store, or the CMS block of the configuration, fi
 | `name`, `street`, `city`, …  | the attributes of the store                                             |
 | `has_<attribute>`            | whether the attribute has a value, for `{{if}}`                         |
 | `url`                        | the URL of the store page                                               |
+| `select_button`              | the button that chooses the store, see [My store](#my-store)            |
 | `features`                   | the features of the store (`name`, `image`)                             |
 | `nearby_stores`              | the three nearest other stores, with these variables and `distance`     |
 
@@ -60,6 +61,22 @@ Stores > Configuration > Infrangible Solutions > Retail Store:
 - Info Window CMS Block: the content of the info windows of the markers, filtered with the data of the store
 
 The API key of Google Maps is set in Infrangible Google Maps.
+
+## My store
+
+Customers can choose their store, which is then shown in the header of all pages with a link to its page. It is enabled
+under Stores > Configuration > Infrangible Solutions > Retail Store > My Store, together with the page where customers
+search for a store.
+
+The button is the variable `select_button` of the stores. The CMS blocks of the demo contain it; add it to own ones:
+
+```html
+{{var select_button}}
+{{for retail_store in retail_stores}} {{var retail_store.select_button}} {{/for}}
+```
+
+The choice is only saved in the browser, so the pages can still be cached. Own scripts get the store with the event
+`infrangible:my-retail-store` of the document or from the local storage (`infrangible-my-retail-store`).
 
 ## Demo
 

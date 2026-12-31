@@ -14,6 +14,7 @@ use FeWeDev\Base\Variables;
 use Infrangible\Core\Helper\Cms;
 use Infrangible\Core\Helper\Stores;
 use Infrangible\RetailStore\Helper\Data;
+use Infrangible\RetailStore\Model\MyStore;
 use Infrangible\RetailStore\Model\ResourceModel\Store\CollectionFactory;
 use Infrangible\RetailStore\Model\Store;
 use Magento\Cms\Model\Block;
@@ -169,6 +170,7 @@ class DataTest extends TestCase
             $this->createStub(Config::class),
             $this->createStub(FilterFactory::class),
             $storeHelper,
+            $this->createStub(MyStore::class),
             self::MARKERS
         );
     }

@@ -15,6 +15,7 @@ use FeWeDev\Base\Variables;
 use Infrangible\Core\Helper\Cms;
 use Infrangible\Core\Helper\Stores;
 use Infrangible\RetailStore\Model\Feature;
+use Infrangible\RetailStore\Model\MyStore;
 use Infrangible\RetailStore\Model\ResourceModel\Store\CollectionFactory;
 use Infrangible\RetailStore\Model\Store;
 use Magento\Cms\Model\Block;
@@ -49,6 +50,7 @@ class Data extends AbstractHelper
      * @param Config $eavConfig
      * @param FilterFactory $filterFactory
      * @param Stores $storeHelper
+     * @param MyStore $myStore
      */
     public function __construct(
         Context $context,
@@ -57,7 +59,8 @@ class Data extends AbstractHelper
         protected CollectionFactory $retailStoreCollectionFactory,
         protected Config $eavConfig,
         protected FilterFactory $filterFactory,
-        protected Stores $storeHelper
+        protected Stores $storeHelper,
+        protected MyStore $myStore
     ) {
         parent::__construct($context);
     }
@@ -117,7 +120,8 @@ class Data extends AbstractHelper
     /**
      * Returns the data of the store for templates.
      *
-     * The data are its attributes, "has_<attribute>" for every attribute, its URL and the data of its features.
+     * The data are its attributes, "has_<attribute>" for every attribute, its URL, the data of its features and
+     * the button that chooses it (select_button).
      *
      * @param Store $retailStore
      *
@@ -135,6 +139,7 @@ class Data extends AbstractHelper
         }
 
         $retailStoreData[ 'url' ] = $retailStore->getUrl();
+        $retailStoreData[ 'select_button' ] = $this->myStore->getButtonHtml($retailStore);
 
         $retailStoreData[ 'features' ] = array_map(
             static fn(Feature $feature): mixed => $feature->getData(),

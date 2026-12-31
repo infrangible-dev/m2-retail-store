@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\RetailStore\Block\MyStore;
+use Magento\Framework\Escaper;
+
+/** @var MyStore $block */
+/** @var Escaper $escaper */
+
+$searchUrl = $block->getSearchUrl();
+$scriptUrl = $block->getViewFileUrl('Infrangible_RetailStore::js/my-store.js');
+?>
+<div class="retail-store-my-store" data-my-retail-store>
+    <span data-my-retail-store-selected hidden>
+        <?= $escaper->escapeHtml(__('My store:')) ?>
+        <a href="#" data-my-retail-store-link></a>
+    </span>
+    <?php if ($searchUrl !== ''): ?>
+        <a href="<?= $escaper->escapeUrl($searchUrl) ?>" data-my-retail-store-search
+           data-selected-label="<?= $escaper->escapeHtmlAttr(__('Change')) ?>"><?=
+            $escaper->escapeHtml(__('Choose your store'))
+        ?></a>
+    <?php endif; ?>
+</div>
+<script src="<?= $escaper->escapeUrl($scriptUrl) ?>" defer></script>
