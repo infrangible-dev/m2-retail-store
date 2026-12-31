@@ -102,6 +102,18 @@
         }
     }
 
+    .header.panel {
+        .retail-store-my-store {
+            padding: .5rem 1.5rem;
+
+            a {
+                color: inherit;
+                margin-left: .5rem;
+                text-decoration: underline;
+            }
+        }
+    }
+
     .retail-store-search-bar {
         .radius {
             margin-top: .5rem;
@@ -125,6 +137,19 @@
             .retail-store-link {
                 float: left;
             }
+        }
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .header.panel {
+        .retail-store-my-store {
+            float: left;
+            padding: 0;
         }
     }
 }

@@ -71,9 +71,11 @@ search for a store.
 The button is the variable `select_button` of the stores. The CMS blocks of the demo contain it; add it to own ones:
 
 ```html
-{{var select_button}}
+{{var select_button|raw}}
 {{for retail_store in retail_stores}} {{var retail_store.select_button}} {{/for}}
 ```
+
+`|raw` is needed outside of loops, because Magento escapes HTML there. Inside of `{{for}}`, filters are not possible.
 
 The choice is only saved in the browser, so the pages can still be cached. Own scripts get the store with the event
 `infrangible:my-retail-store` of the document or from the local storage (`infrangible-my-retail-store`).
