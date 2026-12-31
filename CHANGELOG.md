@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0
+
+### Added
+
+- Customers can choose their store, with a button on store pages and in search results. The chosen store is shown in the
+  header. Disabled by default; the templates of existing shops need the new variable `select_button`.
+
 ## 2.0.1
 
 ### Changed

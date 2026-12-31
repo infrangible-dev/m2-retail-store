@@ -193,7 +193,8 @@ class RetailStoreDemoContent extends Script
                     $line('opening-hours', 'Special Opening Hours', '{{var retail_store.opening_hours_special}}') .
                     '{{/fif}}' . "\n" .
                     '<div class="info-window-link"><a href="{{var retail_store.url}}" ' .
-                    'class="action primary btn btn-primary">#trans "Store Detail Page"#</a></div>' . "\n" .
+                    'class="action primary btn btn-primary">#trans "Store Detail Page"#</a> ' .
+                    '{{var retail_store.select_button}}</div>' . "\n" .
                     '</div>' . "\n" .
                     '{{/for}}' . "\n" .
                     '</div>'
@@ -216,6 +217,7 @@ class RetailStoreDemoContent extends Script
                     '{{if has_opening_hours_special}}' .
                     $line('opening-hours', 'Special Opening Hours', '{{var opening_hours_special}}') .
                     '{{/if}}' . "\n" .
+                    '<div>{{var select_button}}</div>' . "\n" .
                     '{{widget type="Infrangible\GoogleMaps\Block\Widget\GoogleMaps\SimpleMarker" ' .
                     'map_id="retail_store_id" height="500" lat="#var latitude#" lng="#var longitude#" ' .
                     'title="#var name#" zoom="13" scale_control="0" ' . self::MAP_SETTINGS . '}}'

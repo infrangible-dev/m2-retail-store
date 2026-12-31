@@ -15,6 +15,7 @@ use Infrangible\Core\Helper\Cms;
 use Infrangible\Core\Helper\Stores;
 use Infrangible\RetailStore\Helper\Data;
 use Infrangible\RetailStore\Model\ResourceModel\Store\CollectionFactory;
+use Infrangible\RetailStore\Model\MyStore;
 use Infrangible\RetailStore\Model\Store;
 use Magento\Eav\Model\Config;
 use Magento\Framework\App\Helper\Context;
@@ -33,6 +34,7 @@ class TestData extends Data
      * @param Config $eavConfig
      * @param FilterFactory $filterFactory
      * @param Stores $storeHelper
+     * @param MyStore $myStore
      * @param array $markers
      * @phpstan-param array<int, array<string, string|float>> $markers
      */
@@ -44,6 +46,7 @@ class TestData extends Data
         Config $eavConfig,
         FilterFactory $filterFactory,
         Stores $storeHelper,
+        MyStore $myStore,
         private readonly array $markers
     ) {
         parent::__construct(
@@ -53,7 +56,8 @@ class TestData extends Data
             $retailStoreCollectionFactory,
             $eavConfig,
             $filterFactory,
-            $storeHelper
+            $storeHelper,
+            $myStore
         );
     }
 

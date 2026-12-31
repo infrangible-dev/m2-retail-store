@@ -23,6 +23,21 @@
                     <source_model>Infrangible\RetailStore\Model\Entity\Attribute\Source\CmsBlock</source_model>
                 </field>
             </group>
+            <group id="my_store" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>My Store</label>
+                <comment>Customers choose a store, which is shown in the header. It is only saved in their browser.</comment>
+                <field id="enable" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="search_page" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Page with the Search</label>
+                    <comment>URL key of the CMS page, for example retail-stores</comment>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
         </section>
     </system>
 </config>
